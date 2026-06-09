@@ -1,0 +1,66 @@
+------------Q4--------------
+customer_id,customer_name,company,city,country,total_orders,total_revenue,revenue_pct
+28,Amritansh Raghav,Company BB,Memphis,USA,3,15432.50,22.65
+7,Ming-Yang Xie,Company G,Boise,USA,1,13800.00,20.25
+6,Francisco Pérez-Olaeta,Company F,Milwaukee,USA,5,8007.50,11.75
+4,Christina Lee,Company D,New York,USA,4,4949.00,7.26
+8,Elizabeth Andersen,Company H,Portland,USA,5,4683.00,6.87
+
+------------Q5--------------
+customer_name,company,country,total_orders,total_revenue,avg_order_value,order_frequency_segments
+Francisco Pérez-Olaeta,Company F,USA,5,8007.50,1601.50,High Frequency
+Elizabeth Andersen,Company H,USA,5,4683.00,936.60,High Frequency
+Christina Lee,Company D,USA,4,4949.00,1237.25,High Frequency
+Roland Wacker,Company J,USA,4,1412.50,353.12,High Frequency
+Thomas Axen,Company C,USA,3,2550.00,850.00,Medium Frequency
+Amritansh Raghav,Company BB,USA,3,15432.50,5144.17,Medium Frequency
+Soo Jung Lee,Company CC,USA,3,2905.50,968.50,Medium Frequency
+Anna Bedecs,Company A,USA,2,2410.75,1205.38,Low Frequency
+Sven Mortensen,Company I,USA,2,3786.50,1893.25,Low Frequency
+Peter Krschne,Company K,USA,2,1019.50,509.75,Low Frequency
+John Rodman,Company Y,USA,2,860.00,430.00,Low Frequency
+Run Liu,Company Z,USA,2,3625.25,1812.62,Low Frequency
+Ming-Yang Xie,Company G,USA,1,13800.00,13800.00,Low Frequency
+John Edwards,Company L,USA,1,1190.00,1190.00,Low Frequency
+Karen Toh,Company AA,USA,1,1505.00,1505.00,Low Frequency
+
+------------Q6-----------------
+customer_id,customer_name,company,city,last_order_date,lifespan_days,total_orders,total_revenue,churn_risk
+27,Karen Toh,Company AA,Las Vegas,2006-01-15,0,1,1505.00,At Risk
+12,John Edwards,Company L,Las Vegas,2006-01-22,0,1,1190.00,At Risk
+7,Ming-Yang Xie,Company G,Boise,2006-03-24,0,1,13800.00,Needs Attention
+4,Christina Lee,Company D,New York,2006-04-25,95,4,4949.00,Needs Attention
+3,Thomas Axen,Company C,Los Angeles,2006-04-25,61,3,2550.00,Needs Attention
+1,Anna Bedecs,Company A,Seattle,2006-05-24,61,2,2410.75,Active
+10,Roland Wacker,Company J,Chicago,2006-05-24,61,4,1412.50,Active
+11,Peter Krschne,Company K,Miami,2006-05-24,61,2,1019.50,Active
+8,Elizabeth Andersen,Company H,Portland,2006-06-05,126,5,4683.00,Active
+9,Sven Mortensen,Company I,Salt Lake City,2006-06-05,61,2,3786.50,Active
+25,John Rodman,Company Y,Chicago,2006-06-05,61,2,860.00,Active
+26,Run Liu,Company Z,Miami,2006-06-05,61,2,3625.25,Active
+29,Soo Jung Lee,Company CC,Denver,2006-06-05,115,3,2905.50,Active
+28,Amritansh Raghav,Company BB,Memphis,2006-06-07,89,3,15432.50,Active
+6,Francisco Pérez-Olaeta,Company F,Milwaukee,2006-06-23,109,5,8007.50,Active
+
+-----------Q7------------------
+country,total_customers,total_orders,total_revenue,avg_order_value,revenue_per_customer,aov_rank
+USA,15,40,68137.00,1602.72,4542.47,1
+
+-----------Q8-----------------
+customer_id,customer_name,company,city,total_orders,total_revenue,avg_order_value,lifespan_days,est_monthly_value,clv_rank,clv_tier
+28,Amritansh Raghav,Company BB,Memphis,3,15432.50,5144.17,89,5201.97,1,Platinum
+7,Ming-Yang Xie,Company G,Boise,1,13800.00,13800.00,0,,2,Platinum
+6,Francisco Pérez-Olaeta,Company F,Milwaukee,5,8007.50,1601.50,109,2203.90,3,Gold
+4,Christina Lee,Company D,New York,4,4949.00,1237.25,95,1562.84,4,Silver
+8,Elizabeth Andersen,Company H,Portland,5,4683.00,936.60,126,1115.00,5,Silver
+9,Sven Mortensen,Company I,Salt Lake City,2,3786.50,1893.25,61,1862.21,6,Silver
+26,Run Liu,Company Z,Miami,2,3625.25,1812.62,61,1782.91,7,Silver
+29,Soo Jung Lee,Company CC,Denver,3,2905.50,968.50,115,757.96,8,Silver
+3,Thomas Axen,Company C,Los Angeles,3,2550.00,850.00,61,1254.10,9,Silver
+1,Anna Bedecs,Company A,Seattle,2,2410.75,1205.38,61,1185.61,10,Silver
+27,Karen Toh,Company AA,Las Vegas,1,1505.00,1505.00,0,,11,Bronze
+10,Roland Wacker,Company J,Chicago,4,1412.50,353.12,61,694.67,12,Bronze
+12,John Edwards,Company L,Las Vegas,1,1190.00,1190.00,0,,13,Bronze
+11,Peter Krschne,Company K,Miami,2,1019.50,509.75,61,501.39,14,Bronze
+25,John Rodman,Company Y,Chicago,2,860.00,430.00,61,422.95,15,Bronze
+
