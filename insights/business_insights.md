@@ -153,3 +153,218 @@ value is the biggest unknown in the dataset; converting this single-order Platin
 customer into a repeat buyer should be the #1 sales priority. Roland Wacker's
 Bronze status despite high frequency suggests upselling opportunities — he visits
 often but spends little per order.
+
+
+## Q9 — Top Revenue Generating Products
+
+**Query:** Product-level revenue aggregation with effective price per unit
+(revenue/quantity), revenue % share via SUM() OVER(), and RANK() window function.
+Top 10 by revenue using LIMIT.
+
+**Result:**
+- Northwind Traders Coffee is the single biggest revenue driver — $29,900 (43.88%)
+  from 650 units at $46 list price with zero discount applied
+- Top 2 products are both Beverages — combined $36,718 (53.89% of total revenue)
+  confirming the category dominance found in Q3
+- Marmalade ranks 3rd despite only 40 units sold — purely a high price ($81) play,
+  not a volume play
+- Clam Chowder sells 290 units at $9.65 — high volume, low price, ranks only 5th
+- All 10 products show effective price = list price — no discounts applied on
+  top revenue products
+
+**Business Implication:** Coffee is a single-product revenue dependency — if supply
+is disrupted or demand shifts, the business loses 43.88% of revenue overnight.
+The contrast between Marmalade (high price, low volume) and Clam Chowder (low price,
+high volume) reveals two distinct product strategies coexisting in the portfolio.
+The business should evaluate whether pushing Marmalade volume via promotions or
+expanding Coffee's distribution would have a greater revenue impact.
+
+
+## Q10 — Understocked Products with Reorder Risk
+
+**Query:** LEFT JOIN to retain products with no inventory transactions, COALESCE()
+to handle NULL stock values, HAVING clause to filter post-aggregation, and 3-tier
+CASE WHEN stock status classification (Out of Stock / Critical / Low).
+
+**Result:**
+- 17 out of 45 active products (37.8%) are completely out of stock
+- Total restock cost to bring all flagged products to target levels: ~$5,595
+- NT Hot Cereal has the highest single restock cost at $1,000 (200 units needed)
+- All Out of Stock products have current_stock = 0 — no inventory transactions
+  recorded, suggesting these are either new SKUs never stocked or a data gap
+- NT Tea is the only Beverage Out of Stock — notable given Beverages drives
+  56% of category revenue (Q3)
+- Only 1 product (Dried Plums) is in Low status — everything else is either
+  fully stocked or completely empty, no middle ground
+
+**Business Implication:** 37.8% stock-out rate is operationally critical. NT Tea
+being out of stock in the top revenue category is the highest priority restock.
+The binary pattern (fully stocked or completely empty) suggests an all-or-nothing
+purchasing strategy rather than continuous replenishment — a supply chain process
+risk that should be flagged to operations management.
+
+
+## Q11 — Discount Rate Analysis by Category
+
+**Query:** Gross vs net revenue comparison to calculate actual revenue lost to
+discounting, discount impact % of gross revenue, and CASE WHEN 4-tier discount
+classification (No Discount / Minimal / Moderate / Heavy).
+
+**Result:**
+- Zero discounts applied across all 14 product categories — every transaction
+  was billed at full list price
+- Gross revenue equals net revenue exactly: $68,137 with $0 lost to discounting
+- This is consistent with Q9 findings where effective price per unit matched
+  list price exactly for all top 10 products
+
+**Business Implication:** Two possible interpretations — either this business has
+a strict no-discount pricing policy (premium positioning, strong brand power) or
+the sample dataset simply has no discount records populated. In a real analytics
+role, this finding would warrant a data quality check: verify with the business
+whether discounts are tracked in a separate table or applied outside the order
+system. Flagging data gaps is as valuable as finding insights — it prevents
+incorrect conclusions from being acted upon.
+
+**SQL Note:** The query infrastructure for gross vs net comparison is fully built
+and production-ready. If discount data is ever populated, it will surface
+margin erosion by category automatically without any query changes.
+
+
+## Q12 — Discontinued Products Still Being Ordered
+
+**Query:** Boolean flag filter (discontinued = 1) to identify products that should
+be inactive, with order frequency, revenue generated, and CASE WHEN operational
+risk classification (High/Medium/Low based on order count).
+
+**Result:**
+- Data quality finding: the discontinued flag is set to 0 for all 45 products
+  in this dataset — no products are marked as discontinued in the source data
+- Query returned all products due to this data gap, confirming the flag column
+  exists structurally but was never populated with discontinuation records
+- If the flag were correctly populated, NT Coffee (5 orders, $29,900, 136 active
+  days) and NT Beer (3 orders, $6,818) would be the highest operational risks —
+  together representing $36,718 in revenue from potentially unauthorized sales
+
+**Business Implication:** In a real analytics engagement, this finding would
+trigger an immediate data governance conversation — a product status flag that
+is never updated is worse than having no flag at all, because it creates false
+confidence that all products are active. Recommendation: implement a product
+lifecycle management process where discontinued status is updated at source
+within 24 hours of a product being delisted.
+
+**SQL Note:** Query logic and schema are production-ready. This is a data
+population issue, not a query issue — an important distinction when presenting
+findings to stakeholders.
+
+
+## Q13 — Average Shipping Delay Analysis
+
+**Query:** DATEDIFF() for shipping delay calculation, MIN/MAX for range analysis,
+SUM(CASE WHEN DATEDIFF > 7 THEN 1 ELSE 0) conditional count pattern for late
+shipment flagging, and 3-tier CASE WHEN performance classification.
+
+**Result:**
+- 5 out of 6 months rated Fast — overall shipping performance is strong
+- March is the only Normal month with 4.0 avg shipping days and 1 late shipment
+  (20% late rate) — notable because March is also the highest revenue month
+  at $32,609 (Q2), suggesting volume pressure may strain fulfillment capacity
+- April through June all show 0.0 avg shipping days — data quality flag,
+  shipped_date = order_date for all these orders which is operationally
+  implausible for physical goods
+- One March order took 14 days to ship — the worst individual delay in the dataset
+- February fastest overall at 1.7 avg days
+
+**Business Implication:** The 0.0 shipping days in April–June is a data integrity
+issue — either shipped_date is being recorded as order_date incorrectly, or these
+are digital/service orders with instant fulfillment. This should be validated with
+the operations team before using shipping KPIs in any executive dashboard. March's
+20% late shipment rate during peak revenue month is the most operationally
+significant finding — scaling fulfillment capacity ahead of Q1 peak demand should
+be a planning priority.
+
+
+## Q14 — Employee Performance on High-Value Orders
+
+**Query:** Correlated subquery inside CASE WHEN inside COUNT DISTINCT to flag
+orders exceeding $2,000 threshold, SUM() OVER() for revenue share %, and
+RANK() window function for performance ranking.
+
+**Result:**
+- Top 2 employees (Nancy Freehafer + Anne Hellung-Larsen) handle 61.97% of
+  total revenue between them — both Sales Representatives
+- Anne Hellung-Larsen has the highest AOV at $2,853.46 and 2 high-value orders
+  — most efficient revenue generator per order
+- Nancy Freehafer leads in volume (11 orders) but lower AOV ($2,023) — quantity
+  over quality compared to Anne
+- Mariya Sergienko handles 7 orders (tied 2nd highest volume) but zero
+  high-value orders and only $896 AOV — significant efficiency gap vs peers
+  with similar order counts
+- Andrew Cencini is VP of Sales but ranks 7th by revenue at $2,997.50 —
+  below 5 of his Sales Representatives, suggesting he is in a management
+  rather than direct sales role
+- Laura Giussani (Sales Coordinator) handles only 1 order at $680 —
+  role likely not focused on direct sales
+
+**Business Implication:** Performance gap between top and bottom Sales Reps
+is stark — Nancy and Anne together outperform the remaining 6 employees
+combined ($42,229 vs $25,907). Mariya Sergienko is the clearest coaching
+opportunity — 7 orders but no high-value wins suggests she needs support
+on upselling and account development. Anne's $2,853 AOV should be studied
+as a best practice model for the rest of the team.
+
+
+## Q15 — Late Shipment % by Order Size
+
+**Query:** Two-level derived table pattern — inner subquery calculates per-order
+revenue and shipping days, outer query buckets into size tiers and applies
+conditional count pattern SUM(CASE WHEN ... THEN 1 ELSE 0 END) for
+late/on-time/same-day classification.
+
+**Result:**
+- Only 1 late shipment across all 32 orders (3.125% overall late rate) —
+  strong overall fulfillment performance
+- The single late order falls in the Medium ($500–$999) bucket — 12.5%
+  late rate for that tier, highest of all four buckets
+- Enterprise orders (>$2,000) have the best performance — 0% late rate
+  and 0.2 avg shipping days, with 5 out of 6 shipped same day
+- Large orders ($1,000–$1,999) also perfect — 0% late, 7 out of 10 same day
+- Counter-intuitive finding: bigger orders ship faster — Enterprise AOV
+  is $4,991 with near-instant fulfillment vs Medium at $625 with 2.4 avg days
+- 22 out of 32 orders (68.75%) were shipped same day across all tiers
+
+**Business Implication:** The business appears to prioritize high-value order
+fulfillment — Enterprise and Large orders get same-day treatment while Medium
+orders lag. This could be intentional (VIP customer prioritization) or
+accidental (warehouse processes favor bulk picks). Either way, the Medium
+tier needs attention — a 12.5% late rate on $500–$999 orders affects
+a meaningful customer segment. Standardizing same-day fulfillment across
+all tiers would reduce this gap with minimal operational change.
+
+
+## Q16 — Shipping Cost Analysis by Region
+
+**Query:** Freight-to-revenue efficiency ratio (shipping cost / revenue * 100),
+net revenue after freight deduction, RANK() window function by total freight
+spend, and 3-tier CASE WHEN efficiency classification (High Cost / Moderate /
+Efficient).
+
+**Result:**
+- NV and CO are High Cost shipping regions — freight consumes 15.21% and
+  14.01% of revenue respectively, well above the 10% threshold
+- WI has the highest absolute freight spend ($612) but only Moderate efficiency
+  at 7.64% — high spend justified by high revenue ($8,007)
+- TN is the most efficient high-revenue state — $15,432 revenue with only
+  $130 freight (0.84%) — Amritansh Raghav's orders are extremely profitable
+  after logistics costs
+- ID and WA show $0 freight — same data quality pattern as Q13 same-day
+  shipments, likely digital orders or freight recorded elsewhere
+- NY is a standout efficiency win — 4 orders, $4,949 revenue, only $29
+  total freight (0.59% ratio) — most cost-efficient physical shipping state
+
+**Business Implication:** NV and CO freight costs need immediate review —
+at 15% freight-to-revenue, these states are barely profitable after logistics.
+Two options: negotiate better carrier rates for mountain/western routes, or
+apply a regional freight surcharge to NV and CO customers. TN and NY
+represent the ideal logistics model — high revenue, minimal freight burden.
+The $0 freight states (ID, WA) need data validation before any logistics
+decisions are made using this data.

@@ -1,0 +1,41 @@
+---------Q13------------
+order_month,month_name,total_orders,avg_shipping_days,min_shipping_days,max_shipping_days,late_shipments,late_shippment_pct,shipping_performance
+1,January,4,2.5,0,7,0,0.00,Fast
+2,February,3,1.7,1,2,0,0.00,Fast
+3,March,5,4.0,0,14,1,20.00,Normal
+4,April,15,0.0,0,0,0,0.00,Fast
+5,May,4,0.0,0,0,0,0.00,Fast
+6,June,8,0.0,0,0,0,0.00,Fast
+
+---------Q14--------------
+employee_id,employee_name,job_title,total_orders,total_revenue,avg_line_value,avg_order_value,high_value_orders,revenue_share_pct,performance_rank
+1,Nancy Freehafer,Sales Representative,11,22255.25,1309.13,2023.20,1,32.66,1
+9,Anne Hellung-Larsen,Sales Representative,7,19974.25,1997.42,2853.46,2,29.31,2
+6,Michael Neipper,Sales Representative,4,6378.00,1594.50,1594.50,1,9.36,3
+4,Mariya Sergienko,Sales Representative,7,6278.00,627.80,896.86,0,9.21,4
+3,Jan Kotas,Sales Representative,4,5787.50,826.79,1446.88,1,8.49,5
+7,Robert Zare,Sales Representative,2,3786.50,1262.17,1893.25,1,5.56,6
+2,Andrew Cencini,Vice President Sales,4,2997.50,499.58,749.38,1,4.40,7
+8,Laura Giussani,Sales Coordinator,1,680.00,680.00,680.00,0,1.00,8
+
+---------Q15---------------
+order_size_bucket,total_orders,late_orders,on_time_orders,same_day_orders,late_pct,avg_shipping_days,avg_order_revenue
+Small (<$500),8,0,8,5,0.00,0.5,180.19
+Medium ($500-$999),8,1,7,5,12.50,2.4,625.62
+Large ($1000-$1999),10,0,10,7,0.00,1.1,1407.78
+Enterprise (>$2000),6,0,6,5,0.00,0.2,4991.67
+
+--------Q16----------------
+country,state,total_orders,total_revenue,total_freight,avg_freight_per_order,freight_to_revenue_pct,net_revenue_after_freight,freight_cost_rank,freight_efficiency
+USA,WI,5,8007.50,612.00,102.00,7.64,7395.50,1,Moderate Cost
+USA,NV,2,2695.00,410.00,102.50,15.21,2285.00,2,High Cost
+USA,CO,3,2905.50,407.00,135.67,14.01,2498.50,3,High Cost
+USA,UT,2,3786.50,300.00,100.00,7.92,3486.50,4,Moderate Cost
+USA,OR,5,4683.00,255.00,42.50,5.45,4428.00,5,Moderate Cost
+USA,FL,4,4644.75,240.00,34.29,5.17,4404.75,6,Moderate Cost
+USA,TN,3,15432.50,130.00,32.50,0.84,15302.50,7,Efficient
+USA,NY,4,4949.00,29.00,4.14,0.59,4920.00,8,Efficient
+USA,IL,6,2272.50,28.00,3.50,1.23,2244.50,9,Efficient
+USA,CA,3,2550.00,21.00,4.20,0.82,2529.00,10,Efficient
+USA,ID,1,13800.00,0.00,0.00,0.00,13800.00,11,Efficient
+USA,WA,2,2410.75,0.00,0.00,0.00,2410.75,11,Efficient

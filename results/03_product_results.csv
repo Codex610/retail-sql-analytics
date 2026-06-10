@@ -1,0 +1,61 @@
+--------------Q9------------------
+product_id,product_name,category,list_price,units_sold,total_revenue,revenue_pct,revenue_rank,effective_price_per_unit
+43,Northwind Traders Coffee,Beverages,46.00,650,29900.00,43.88,1,46.00
+34,Northwind Traders Beer,Beverages,14.00,487,6818.00,10.01,2,14.00
+20,Northwind Traders Marmalade,Jams Preserves,81.00,40,3240.00,4.76,3,81.00
+72,Northwind Traders Mozzarella,Dairy products,34.80,90,3132.00,4.60,4,34.80
+41,Northwind Traders Clam Chowder,Soups,9.65,290,2798.50,4.11,5,9.65
+8,Northwind Traders Curry Sauce,Sauces,40.00,65,2600.00,3.82,6,40.00
+48,Northwind Traders Chocolate,Candy,12.75,200,2550.00,3.74,7,12.75
+6,Northwind Traders Boysenberry Spread,Jams Preserves,25.00,100,2500.00,3.67,8,25.00
+40,Northwind Traders Crab Meat,Canned Meat,18.40,120,2208.00,3.24,9,18.40
+51,Northwind Traders Dried Apples,Dried Fruit & Nuts,53.00,40,2120.00,3.11,10,53.00
+
+----------Q10----------------------
+product_id,product_name,category,list_price,reorder_level,target_level,min_reorder_qty,current_stock,units_needed_to_target,restock_cost_estimate,stock_status
+82,Northwind Traders Granola,Cereal,4.00,20,100,,0,100,400.00,Out of Stock
+83,Northwind Traders Potato Chips,Chips Snacks,1.80,30,200,,0,200,360.00,Out of Stock
+85,Northwind Traders Brownie Mix,Baked Goods,12.49,10,20,5,0,20,249.80,Out of Stock
+86,Northwind Traders Cake Mix,Baked Goods,15.99,10,20,5,0,20,319.80,Out of Stock
+87,Northwind Traders Tea,Beverages,4.00,20,50,,0,50,200.00,Out of Stock
+88,Northwind Traders Pears,Canned Fruit,1.30,10,40,,0,40,52.00,Out of Stock
+89,Northwind Traders Peaches,Canned Fruit,1.50,10,40,,0,40,60.00,Out of Stock
+90,Northwind Traders Pineapple,Canned Fruit,1.80,10,40,,0,40,72.00,Out of Stock
+91,Northwind Traders Cherry Pie Filling,Canned Fruit,2.00,10,40,,0,40,80.00,Out of Stock
+92,Northwind Traders Green Beans,Canned Fruit,1.20,10,40,,0,40,48.00,Out of Stock
+93,Northwind Traders Corn,Canned Fruit,1.20,10,40,,0,40,48.00,Out of Stock
+94,Northwind Traders Peas,Canned Fruit,1.50,10,40,,0,40,60.00,Out of Stock
+95,Northwind Traders Tuna Fish,Canned Meat,2.00,30,50,,0,50,100.00,Out of Stock
+96,Northwind Traders Smoked Salmon,Canned Meat,4.00,30,50,,0,50,200.00,Out of Stock
+97,Northwind Traders Hot Cereal,Cereal,5.00,50,200,,0,200,1000.00,Out of Stock
+98,Northwind Traders Vegetable Soup,Soups,1.89,100,200,,0,200,378.00,Out of Stock
+99,Northwind Traders Chicken Soup,Soups,1.95,100,200,,0,200,390.00,Out of Stock
+80,Northwind Traders Dried Plums,Dried Fruit,3.50,50,75,25,75,0,0.00,Low
+
+---------------Q11----------------
+category,total_orders,units_sold,avg_discount_pct,gross_revenue,net_revenue,revenue_lost_to_discount,discount_impact_pct,discount_tier
+Beverages,11,1452,0.00,38260.25,38260.25,0.00,0.00,No Discount
+Jams Preserves,3,140,0.00,5740.00,5740.00,0.00,0.00,No Discount
+Dried Fruit & Nuts,6,175,0.00,3782.50,3782.50,0.00,0.00,No Discount
+Dairy products,2,90,0.00,3132.00,3132.00,0.00,0.00,No Discount
+Soups,4,290,0.00,2798.50,2798.50,0.00,0.00,No Discount
+Sauces,4,65,0.00,2600.00,2600.00,0.00,0.00,No Discount
+Candy,5,200,0.00,2550.00,2550.00,0.00,0.00,No Discount
+Pasta,3,110,0.00,2330.00,2330.00,0.00,0.00,No Discount
+Canned Meat,3,120,0.00,2208.00,2208.00,0.00,0.00,No Discount
+Canned Fruit & Vegetables,1,40,0.00,1560.00,1560.00,0.00,0.00,No Discount
+Condiments,3,90,0.00,1380.00,1380.00,0.00,0.00,No Discount
+Baked Goods & Mixes,5,105,0.00,982.00,982.00,0.00,0.00,No Discount
+Oil,1,25,0.00,533.75,533.75,0.00,0.00,No Discount
+Grains,1,40,0.00,280.00,280.00,0.00,0.00,No Discount
+
+----------------Q12---------------
+product_id,product_name,category,list_price,is_discontinued,times_ordered,units_ordered,revenue_generated,first_order_date,last_order_date,active_ordering_days,operational_risk
+product_id,product_name,category,list_price,times_ordered,units_ordered,revenue,first_order,last_order,active_days,operational_risk
+43,Northwind Traders Coffee,Beverages,46.00,5,650,29900.00,2006-01-22,2006-06-07,136,High Risk
+48,Northwind Traders Chocolate,Candy,12.75,5,200,2550.00,2006-02-10,2006-06-08,118,High Risk
+41,Northwind Traders Clam Chowder,Soups,9.65,4,290,2798.50,2006-02-23,2006-06-05,102,High Risk
+8,Northwind Traders Curry Sauce,Sauces,40.00,4,65,2600.00,2006-03-06,2006-05-24,79,High Risk
+34,Northwind Traders Beer,Beverages,14.00,3,487,6818.00,2006-01-15,2006-04-08,83,High Risk
+72,Northwind Traders Mozzarella,Dairy products,34.80,2,90,3132.00,2006-04-05,2006-04-30,25,Medium Risk
+20,Northwind Traders Marmalade,Jams Preserves,81.00,1,40,3240.00,2006-04-22,2006-04-22,0,Low Risk
