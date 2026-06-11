@@ -368,3 +368,121 @@ apply a regional freight surcharge to NV and CO customers. TN and NY
 represent the ideal logistics model — high revenue, minimal freight burden.
 The $0 freight states (ID, WA) need data validation before any logistics
 decisions are made using this data.
+
+
+## Q17 — Customer Revenue Ranking with Window Functions
+
+**Query:** Three ranking functions compared side by side (RANK, DENSE_RANK,
+ROW_NUMBER), cumulative revenue using SUM() OVER() with ROWS BETWEEN UNBOUNDED
+PRECEDING AND CURRENT ROW window frame, and revenue % share per customer.
+All computed from a derived table pre-aggregating customer totals.
+
+**Result:**
+- RANK, DENSE_RANK, and ROW_NUMBER all produce identical results here —
+  no tied revenue values exist in this dataset, making all three equivalent.
+  In datasets with ties, RANK skips numbers (1,1,3), DENSE_RANK does not (1,1,2),
+  ROW_NUMBER always unique (1,2,3)
+- Top 3 customers reach 54.65% cumulative revenue — more than half of all
+  revenue from just 3 out of 15 customers (20% of customer base)
+- Top 5 customers reach 68.79% — classic Pareto pattern approaching 80/20 rule
+- Top 10 customers cover 91.21% of revenue — bottom 5 customers contribute
+  only 8.79% combined
+- Revenue drop-off is steep: rank 1 ($15,432) to rank 5 ($4,683) is a 70%
+  decline in individual customer value
+
+**Business Implication:** The cumulative % column is the most actionable output
+here — it tells the business exactly where to draw the line for tiered account
+management. Top 3 customers deserve dedicated account managers. Customers 4–10
+warrant regular check-ins. Customers 11–15 ($8.79% combined) can be served
+through self-service or automated outreach. This is a direct input to a
+customer success strategy.
+
+
+## Q18 — Cumulative Monthly Revenue with Running Totals
+
+**Query:** SUM() OVER() with ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+for running total, cumulative % of annual total, monthly % share, and RANK()
+on monthly revenue — all computed from a derived table of monthly aggregates.
+
+**Note:** MySQL 8 does not support LAG(SUM() OVER()) OVER() nested window functions.
+Milestone detection was derived manually from cumulative % output instead.
+
+**Result:**
+- 50% revenue milestone crossed in March — cumulative jumps from 8.92%
+  (February) to 56.78% (March) in a single month
+- 75% milestone crossed in April — cumulative reaches 85.18% by end of April
+- Business earns 85.18% of annual revenue in just 2 months (March + April)
+- January and February combined contribute only 8.92% — effectively a
+  slow ramp period before the March spike
+- May is the weakest month by both revenue ($1,788) and rank (6th) despite
+  coming immediately after the two strongest months
+- June closes the year at 3rd highest monthly revenue ($8,306) — suggesting
+  a partial recovery after the May dip
+
+**Business Implication:** The business crosses its annual halfway point in
+March alone — driven by the Coffee and Beverage demand spike identified in
+Q2 and Q3. The January–February period (8.92% of revenue) is a strategic
+window for the business to run promotions, clear slow inventory, or invest
+in pipeline building ahead of the March peak. The May collapse after April's
+strong performance (28.41%) warrants investigation — is this a demand drop,
+a fulfillment gap, or a data collection issue?
+
+
+## Q19 — Month-Over-Month Revenue Growth Rate
+
+**Query:** LAG() window function to access previous month's revenue, absolute
+and percentage change calculation, NULLIF() for January baseline edge case,
+and 4-tier CASE WHEN growth classification (Strong Growth / Moderate Growth /
+Moderate Decline / Sharp Decline).
+
+**Result:**
+- March is the most explosive month — +1,354.80% MoM growth from February,
+  the single largest revenue swing in the dataset (+$30,367)
+- May is the worst month — -90.76% MoM decline from April, losing $17,566
+  in a single month, the sharpest absolute drop in the dataset
+- June recovers strongly at +364.44% MoM from May's low base — but this
+  partly reflects how low May was rather than genuine demand acceleration
+- 3 out of 5 measurable months show Sharp Decline — revenue pattern is
+  extremely volatile with no stable growth trajectory
+- Zero months classified as Moderate Growth — every month is either
+  explosive growth or sharp decline, no middle ground
+
+**Business Implication:** A 1,354% spike followed by consistent sharp
+declines is not a healthy growth pattern — it signals event-driven or
+seasonal demand rather than compounding business growth. The March spike
+is almost certainly tied to a single large order or promotional event
+(Coffee dominance from Q9 supports this). The business needs to smooth
+revenue distribution across months — either by securing recurring contracts,
+building subscription revenue, or running counter-seasonal promotions in
+February and May to fill the valleys. Relying on a single month for 47.86%
+of annual revenue is an existential planning risk.
+
+
+## Q20 — Top Product Per Category (CTE + ROW_NUMBER + PARTITION BY)
+
+**Query:** Two chained CTEs — product_revenue CTE calculates per-product metrics
+with ROW_NUMBER() OVER(PARTITION BY category) for within-category ranking and
+SUM() OVER(PARTITION BY category) for category-level % share. category_totals
+CTE aggregates category totals and product counts. Final SELECT filters
+WHERE category_rank = 1 to return only the top product per category.
+
+**Result:**
+- 9 out of 14 categories (64.3%) have a single product with 100% Monopoly
+  status — only one product sold in that entire category
+- NT Coffee is Dominant at 78.15% of Beverages revenue — the only multi-product
+  category where the top product doesn't have a complete monopoly
+- Beverages is the only category with genuine competition (4 products) —
+  all other categories have 1–2 products maximum
+- NT Marmalade leads Jams at 56.45% and NT Dried Apples leads Dried Fruit
+  at 56.05% — both Leading tier, the most competitive categories after Beverages
+- NT Ravioli controls 83.69% of Pasta revenue despite only 1 order —
+  Monopoly classification from minimal competition not genuine demand strength
+
+**Business Implication:** 64.3% single-product categories means the portfolio
+has almost no redundancy — if any one product is discontinued, unavailable,
+or faces a price increase, that entire category revenue disappears overnight.
+This is a product diversification risk that compounds the customer concentration
+risk found in Q4 and Q17. The business is simultaneously dependent on one
+product per category AND one category (Beverages) for over half its revenue —
+a compounding single point of failure that any serious business review should
+flag as a strategic priority.

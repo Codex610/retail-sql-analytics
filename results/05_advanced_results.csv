@@ -1,0 +1,52 @@
+---------Q17-------------
+customer_name,company,city,total_orders,total_revenue,revenue_rank,dense_rank,row_num,revenue_pct,cumulative_revenue,cumulative_pct
+Amritansh Raghav,Company BB,Memphis,3,15432.50,1,1,1,22.65,15432.50,22.65
+Ming-Yang Xie,Company G,Boise,1,13800.00,2,2,2,20.25,29232.50,42.90
+Francisco Pérez-Olaeta,Company F,Milwaukee,5,8007.50,3,3,3,11.75,37240.00,54.65
+Christina Lee,Company D,New York,4,4949.00,4,4,4,7.26,42189.00,61.92
+Elizabeth Andersen,Company H,Portland,5,4683.00,5,5,5,6.87,46872.00,68.79
+Sven Mortensen,Company I,Salt Lake City,2,3786.50,6,6,6,5.56,50658.50,74.35
+Run Liu,Company Z,Miami,2,3625.25,7,7,7,5.32,54283.75,79.67
+Soo Jung Lee,Company CC,Denver,3,2905.50,8,8,8,4.26,57189.25,83.93
+Thomas Axen,Company C,Los Angeles,3,2550.00,9,9,9,3.74,59739.25,87.68
+Anna Bedecs,Company A,Seattle,2,2410.75,10,10,10,3.54,62150.00,91.21
+Karen Toh,Company AA,Las Vegas,1,1505.00,11,11,11,2.21,63655.00,93.42
+Roland Wacker,Company J,Chicago,4,1412.50,12,12,12,2.07,65067.50,95.50
+John Edwards,Company L,Las Vegas,1,1190.00,13,13,13,1.75,66257.50,97.24
+Peter Krschne,Company K,Miami,2,1019.50,14,14,14,1.50,67277.00,98.74
+John Rodman,Company Y,Chicago,2,860.00,15,15,15,1.26,68137.00,100.00
+
+---------Q18---------------
+order_month,month_name,total_orders,monthly_revenue,avg_order_value,monthly_revenue_pct,cumulative_revenue,cumulative_pct,revenue_rank
+1,January,4,3836.00,959.00,5.63,3836.00,5.63,4
+2,February,3,2241.50,747.17,3.29,6077.50,8.92,5
+3,March,8,32609.25,4076.16,47.86,38686.75,56.78,1
+4,April,13,19355.25,1488.87,28.41,58042.00,85.18,2
+5,May,4,1788.50,447.12,2.62,59830.50,87.81,6
+6,June,8,8306.50,1038.31,12.19,68137.00,100.00,3
+
+---------Q19----------------
+order_month,month_name,total_orders,monthly_revenue,prev_month_revenue,revenue_change,mom_growth_pct,classification
+1,January,4,3836.00,,,,Baseline
+2,February,3,2241.50,3836.00,-1594.50,-41.57,Sharp Decline
+3,March,8,32609.25,2241.50,30367.75,1354.80,Strong Growth
+4,April,13,19355.25,32609.25,-13254.00,-40.64,Sharp Decline
+5,May,4,1788.50,19355.25,-17566.75,-90.76,Sharp Decline
+6,June,8,8306.50,1788.50,6518.00,364.44,Strong Growth
+
+---------Q20---------------
+category,products_in_category,top_product,list_price,times_ordered,total_units,product_revenue,category_total,top_product_share_pct,dominance
+Beverages,4,Northwind Traders Coffee,46.00,5,650,29900.00,38260.25,78.15,Dominant
+Jams Preserves,2,Northwind Traders Marmalade,81.00,1,40,3240.00,5740.00,56.45,Leading
+Dairy products,1,Northwind Traders Mozzarella,34.80,2,90,3132.00,3132.00,100.00,Monopoly
+Soups,1,Northwind Traders Clam Chowder,9.65,4,290,2798.50,2798.50,100.00,Monopoly
+Sauces,1,Northwind Traders Curry Sauce,40.00,4,65,2600.00,2600.00,100.00,Monopoly
+Candy,1,Northwind Traders Chocolate,12.75,5,200,2550.00,2550.00,100.00,Monopoly
+Canned Meat,1,Northwind Traders Crab Meat,18.40,3,120,2208.00,2208.00,100.00,Monopoly
+Dried Fruit & Nuts,4,Northwind Traders Dried Apples,53.00,2,40,2120.00,3782.50,56.05,Leading
+Pasta,2,Northwind Traders Ravioli,19.50,1,100,1950.00,2330.00,83.69,Monopoly
+Canned Fruit & Vegetables,1,Northwind Traders Fruit Cocktail,39.00,1,40,1560.00,1560.00,100.00,Monopoly
+Condiments,2,Northwind Traders Cajun Seasoning,22.00,2,40,880.00,1380.00,63.77,Dominant
+Baked Goods & Mixes,2,Northwind Traders Chocolate Biscuits Mix,9.20,4,85,782.00,982.00,79.63,Dominant
+Oil,1,Northwind Traders Olive Oil,21.35,1,25,533.75,533.75,100.00,Monopoly
+Grains,1,Northwind Traders Long Grain Rice,7.00,1,40,280.00,280.00,100.00,Monopoly
