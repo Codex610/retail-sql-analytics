@@ -147,6 +147,7 @@ retail-sql-analytics/
 │   └── business_insights.md
 ├── schema/
 │   └── northwind_setup.sql
+│   └── Retail_SQL_Analytics_Case_Study.pdf
 └── README.md
 ```
 
